@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Image Encryptor</title>
+    <style>body { font-family: Arial; max-width: 800px; margin: 50px auto; }</style>
+</head>
+<body>
+<h1>🖼️ Password-Based Image Encryption</h1>
+<form th:action="@{/upload}" method="post" enctype="multipart/form-data">
+    <div>
+        <label>Select Image (PNG/JPG):</label><br>
+        <input type="file" name="file" accept="image/*" required>
+    </div>
+    <div>
+        <label>Password:</label><br>
+        <input type="password" name="password" required>
+    </div>
+    <button type="submit">🔒 Encrypt & Download</button>
+</form>
+</body>
+</html>

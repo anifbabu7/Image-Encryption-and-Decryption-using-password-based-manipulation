@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Image Encryptor - Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9ff; min-height: 100vh;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white; padding: 1.5rem 0; box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .nav { max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; justify-content: space-between; align-items: center; }
+        h1 { font-size: 1.8rem; }
+        .logout-form { display: inline; }
+        .logout-btn {
+            background: rgba(255,255,255,0.2); color: white; border: 1px solid rgba(255,255,255,0.3);
+            padding: 8px 16px; border-radius: 20px; cursor: pointer; font-weight: 500; transition: all 0.3s ease;
+        }
+        .logout-btn:hover { background: rgba(255,255,255,0.3); transform: translateY(-1px); }
+
+        .main { max-width: 1200px; margin: 2rem auto; padding: 0 2rem; }
+        .welcome { text-align: center; margin-bottom: 3rem; color: #333; }
+        .tabs {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+            background: white; border-radius: 15px; padding: 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .tab { text-align: center; }
+        .tab h3 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white; padding: 1rem; border-radius: 10px; margin-bottom: 1.5rem;
+        }
+        .file-input {
+            width: 100%; padding: 12px; border: 2px dashed #667eea; border-radius: 10px;
+            background: #f8fbff; font-size: 16px; margin-bottom: 1rem; cursor: pointer;
+        }
+        .password-input {
+            width: 100%; padding: 12px; border: 2px solid #e1e5e9; border-radius: 10px;
+            margin-bottom: 1.5rem; font-size: 16px;
+        }
+        .encrypt-btn {
+            width: 100%; padding: 14px; background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white; border: none; border-radius: 10px; font-size: 16px; font-weight: 600; cursor: pointer;
+        }
+        .encrypt-btn:hover { transform: translateY(-2px); }
+        .decrypt-btn {
+            width: 100%; padding: 14px; background: linear-gradient(135deg, #dc3545 0%, #fd7e14 100%);
+            color: white; border: none; border-radius: 10px; font-size: 16px; font-weight: 600; cursor: pointer;
+        }
+        .decrypt-btn:hover { transform: translateY(-2px); }
+
+        @media (max-width: 768px) {
+            .tabs { grid-template-columns: 1fr; gap: 1.5rem; padding: 1.5rem; }
+            .nav { padding: 0 1rem; flex-direction: column; gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="header">
+    <div class="nav">
+        <h1>🖼️ Image Encryptor</h1>
+        <form th:action="@{/logout}" method="post" class="logout-form">
+            <button type="submit" class="logout-btn">Logout</button>
+        </form>
+    </div>
+</div>
+
+<div class="main">
+    <div class="welcome">
+        <h2>Welcome, <span th:text="${username}"></span>!</h2>
+        <p>Secure your images with XOR pixel encryption</p>
+    </div>
+
+    <div class="tabs">
+        <!-- ENCRYPT TAB -->
+        <div class="tab">
+            <h3>🔒 Encrypt Image</h3>
+            <form th:action="@{/encrypt}" method="post" enctype="multipart/form-data">
+                <input type="file" name="file" class="file-input" accept="image/*" required>
+                <input type="password" name="password" class="password-input" placeholder="Enter password" required>
+                <button type="submit" class="encrypt-btn">Encrypt & Download</button>
+            </form>
+        </div>
+
+        <!-- DECRYPT TAB -->
+        <div class="tab">
+            <h3>🔓 Decrypt Image</h3>
+            <form th:action="@{/decrypt}" method="post" enctype="multipart/form-data">
+                <input type="file" name="file" class="file-input" accept="image/*" required>
+                <input type="password" name="password" class="password-input" placeholder="Enter password" required>
+                <button type="submit" class="decrypt-btn">Decrypt & Download</button>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>
